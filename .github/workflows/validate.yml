@@ -1,0 +1,14 @@
+name: validate-files
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello github action
+        uses: actions/checkout@v4
+
+      - name: validate html file
+        run: test -f index.html
+
+      - name: validate js file
+        run: test -f index.js
