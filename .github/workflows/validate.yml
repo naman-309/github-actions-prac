@@ -1,6 +1,6 @@
 name: validate-files
 on:
-  push:
+  #   push:
   workflow_dispatch:
 jobs:
   first-job:
