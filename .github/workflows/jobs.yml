@@ -1,7 +1,14 @@
-name: Job test
+name:
+  Job test
+  # on:
+  #   push:
+  #   workflow_dispatch:
 on:
-  push:
-  workflow_dispatch:
+  # one  first files wrokflow complted then this  jobs  workfolw  will run
+  workflow_run:
+    workflows: ["First  work flow"]
+    types:
+      - completed
 jobs:
   first-job:
     runs-on: ubuntu-latest
