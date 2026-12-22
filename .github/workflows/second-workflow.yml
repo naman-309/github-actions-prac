@@ -1,7 +1,8 @@
 name: second-workflow
 
 on:
-  push
+  push:
+  workflow_dispatch:
   #  branches:
   #    - main
   #    - dev_naman # Optional: remove the 'branches' block if you want it to run on all branches
