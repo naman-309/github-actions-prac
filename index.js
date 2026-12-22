@@ -1,1 +1,1 @@
-console.l("hello for js  for workflow")
+console.log("hello for js  for workflow")
