@@ -1,0 +1,21 @@
+name: second-workflow
+
+on:
+  push
+  #  branches:
+  #    - main
+  #    - dev_naman # Optional: remove the 'branches' block if you want it to run on all branches
+
+jobs:
+  hello-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Welcome"
+        run: echo "Welcome to the second workflow"
+
+  bye:
+    runs-on: ubuntu-latest
+    #  needs: hello-job # Optional: makes 'bye' wait until 'hello-job' finishes
+    steps:
+      - name: "Goodbye"
+        run: echo "Goodbye from the second workflow"
