@@ -1,17 +1,16 @@
-name:
-  Job test
-  # on:
-  #   push:
-  #   workflow_dispatch:
+name: Job test
 on:
-  # one  first files wrokflow complted then this  jobs  workfolw  will run
+  # one first files workflow completed then this jobs workflow will run
   workflow_run:
     workflows: ["First  work flow"]
     types:
       - completed
+
 jobs:
   first-job:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+
     steps:
       - name: hello github action
         uses: actions/checkout@v4
@@ -19,6 +18,7 @@ jobs:
   validate-html-file:
     needs: first-job
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
